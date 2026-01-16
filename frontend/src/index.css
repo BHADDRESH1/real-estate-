@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Premium Real Estate Theme - Light Mode */
+    --background: 40 30% 98%;
+    --foreground: 160 20% 15%;
+
+    --card: 40 25% 97%;
+    --card-foreground: 160 20% 15%;
+
+    --popover: 40 30% 98%;
+    --popover-foreground: 160 20% 15%;
+
+    /* Deep Forest Green - Trust & Nature */
+    --primary: 166 48% 28%;
+    --primary-foreground: 40 30% 98%;
+
+    /* Warm Sand */
+    --secondary: 38 35% 92%;
+    --secondary-foreground: 160 20% 20%;
+
+    /* Muted Earth Tones */
+    --muted: 40 20% 94%;
+    --muted-foreground: 160 10% 45%;
+
+    /* Gold Accent */
+    --accent: 43 74% 49%;
+    --accent-foreground: 160 20% 10%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 20% 88%;
+    --input: 40 20% 88%;
+    --ring: 166 48% 28%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --gold: 43 74% 49%;
+    --gold-light: 43 80% 65%;
+    --cream: 40 30% 96%;
+    --forest: 166 48% 28%;
+    --forest-light: 166 40% 40%;
+    --forest-dark: 166 50% 18%;
+    --sand: 38 35% 85%;
+    --charcoal: 160 20% 15%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(166 48% 28%), hsl(166 50% 18%));
+    --gradient-gold: linear-gradient(135deg, hsl(43 74% 49%), hsl(43 80% 65%));
+    --gradient-card: linear-gradient(180deg, hsl(40 30% 98%), hsl(40 25% 95%));
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(160 20% 15% / 0.08);
+    --shadow-card: 0 8px 30px -8px hsl(160 20% 15% / 0.12);
+    --shadow-elevated: 0 20px 50px -15px hsl(160 20% 15% / 0.15);
+
+    --sidebar-background: 40 25% 97%;
+    --sidebar-foreground: 160 20% 20%;
+    --sidebar-primary: 166 48% 28%;
+    --sidebar-primary-foreground: 40 30% 98%;
+    --sidebar-accent: 38 35% 92%;
+    --sidebar-accent-foreground: 160 20% 20%;
+    --sidebar-border: 40 20% 88%;
+    --sidebar-ring: 166 48% 28%;
+  }
+
+  .dark {
+    --background: 160 25% 8%;
+    --foreground: 40 20% 95%;
+
+    --card: 160 20% 12%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 160 20% 10%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 166 45% 45%;
+    --primary-foreground: 160 25% 8%;
+
+    --secondary: 160 15% 18%;
+    --secondary-foreground: 40 20% 90%;
+
+    --muted: 160 15% 20%;
+    --muted-foreground: 40 15% 60%;
+
+    --accent: 43 70% 55%;
+    --accent-foreground: 160 25% 8%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 160 15% 20%;
+    --input: 160 15% 20%;
+    --ring: 166 45% 45%;
+
+    --sidebar-background: 160 20% 10%;
+    --sidebar-foreground: 40 20% 90%;
+    --sidebar-primary: 166 45% 45%;
+    --sidebar-primary-foreground: 160 25% 8%;
+    --sidebar-accent: 160 15% 18%;
+    --sidebar-accent-foreground: 40 20% 90%;
+    --sidebar-border: 160 15% 20%;
+    --sidebar-ring: 166 45% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(43 74% 49%), hsl(43 80% 65%));
+  }
+
+  .bg-gradient-hero {
+    background: linear-gradient(135deg, hsl(166 48% 28%), hsl(166 50% 18%));
+  }
+
+  .bg-gradient-card {
+    background: linear-gradient(180deg, hsl(40 30% 98%), hsl(40 25% 95%));
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .glass-effect {
+    @apply backdrop-blur-md;
+    background: hsl(40 30% 98% / 0.8);
+  }
+
+  .blur-property {
+    filter: blur(8px);
+    transition: filter 0.3s ease;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from { 
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to { 
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
