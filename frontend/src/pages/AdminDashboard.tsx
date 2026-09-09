@@ -48,6 +48,20 @@ const AdminDashboard = () => {
   const [leads, setLeads] = useState<Lead[]>(mockLeads);
   const [activeTab, setActiveTab] = useState('dashboard');
   const [isAddPropertyOpen, setIsAddPropertyOpen] = useState(false);
+  const [propertyToDelete, setPropertyToDelete] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [formData, setFormData] = useState({
+    title: '',
+    areaName: '',
+    radiusKm: '',
+    landSize: '',
+    landUnit: 'acres',
+    priceMin: '',
+    priceMax: '',
+    landType: 'Agricultural',
+    description: '',
+    features: ''
+  });
 
   useEffect(() => {
     const isAuthenticated = localStorage.getItem('isAuthenticated');
@@ -117,21 +131,6 @@ const AdminDashboard = () => {
       description: `Lead status changed to ${newStatus}`,
     });
   };
-
-  const [propertyToDelete, setPropertyToDelete] = useState<string | null>(null);
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [formData, setFormData] = useState({
-    title: '',
-    areaName: '',
-    radiusKm: '',
-    landSize: '',
-    landUnit: 'acres',
-    priceMin: '',
-    priceMax: '',
-    landType: 'Agricultural',
-    description: '',
-    features: ''
-  });
 
   const handleEditClick = (property: Property) => {
     setEditingId(property.id);
